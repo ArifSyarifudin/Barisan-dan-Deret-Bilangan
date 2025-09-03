@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Barisan & Deret Bilangan | SMP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.7;
+        }
+        header {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        nav {
+            background-color: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            padding: 0.5rem 0;
+            margin: 0;
+        }
+        nav ul li a {
+            color: white;
+            padding: 0.9rem 1.3rem;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 6px;
+            margin: 0 5px;
+            transition: background 0.3s;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background-color: #3498db;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        .section {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ecf0f1;
+            font-size: 1.8rem;
+        }
+        h3 {
+            color: #3498db;
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.4rem;
+        }
+        h4 {
+            color: #16a085;
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1.2rem;
+        }
+        p, li {
+            margin-bottom: 0.8rem;
+            text-align: justify;
+        }
+        .formula {
+            background-color: #eef7ff;
+            border-left: 5px solid #4a90e2;
+            padding: 12px 16px;
+            margin: 1.2rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            border-radius: 0 8px 8px 0;
+            overflow-x: auto;
+        }
+        .example {
+            background-color: #fffbe6;
+            border-left: 5px solid #f1c40f;
+            padding: 14px;
+            margin: 1.2rem 0;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+        .step {
+            background-color: #e8f5e9;
+            border-left: 4px solid #2ecc71;
+            padding: 10px;
+            margin: 0.6rem 0;
+            font-weight: 500;
+            border-radius: 0 6px 6px 0;
+        }
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 1.8rem;
+        }
+        li {
+            margin-bottom: 0.6rem;
+        }
+        .task, .assessment {
+            background-color: #e8f5e9;
+            padding: 1.2rem;
+            border-radius: 10px;
+            border-left: 5px solid #2ecc71;
+            margin: 1.5rem 0;
+        }
+        .btn {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+        .btn:hover {
+            background-color: #357abd;
+        }
+        footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            background-color: #f7f9fc;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.2rem;
+                margin: 1rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            nav ul {
+                justify-content: start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 Barisan & Deret Bilangan</h1>
+        <p>Matematika SMP Kelas VIII-IX | Aritmatika & Geometri</p>
+    </header>
+
+    <nav>
+        <ul id="menu">
+            <li><a href="#" class="active" data-section="home">Home</a></li>
+            <li><a href="#" data-section="tujuan">Tujuan Pembelajaran</a></li>
+            <li><a href="#" data-section="materi">Materi</a></li>
+            <li><a href="#" data-section="tugas-kelompok">Tugas Kelompok</a></li>
+            <li><a href="#" data-section="tugas-mandiri">Tugas Mandiri</a></li>
+            <li><a href="#" data-section="formatif">Asesmen Formatif</a></li>
+            <li><a href="#" data-section="harian">Asesmen Harian</a></li>
+            <li><a href="#" data-section="bab">Asesmen Satu BAB</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- Home -->
+        <section id="home" class="section active">
+            <h2>Selamat Datang di Pembelajaran Barisan dan Deret</h2>
+            <p>Halo siswa SMP! 👋</p>
+            <p>Website ini membantumu memahami konsep <strong>barisan dan deret bilangan</strong> secara lengkap dan sistematis. Kamu akan belajar mulai dari definisi, rumus, cara menghitung, hingga penerapannya dalam kehidupan sehari-hari.</p>
+            <div class="example">
+                <strong>Contoh Barisan Aritmatika:</strong> 3, 7, 11, 15, ... (beda tetap = 4)<br>
+                <strong>Contoh Barisan Geometri:</strong> 2, 6, 18, 54, ... (rasio = 3)
+            </div>
+            <p>Gunakan menu di atas untuk menjelajahi materi, mengerjakan tugas, dan menyelesaikan asesmen. Selamat belajar!</p>
+        </section>
+
+        <!-- Tujuan Pembelajaran -->
+        <section id="tujuan" class="section">
+            <h2>Tujuan Pembelajaran</h2>
+            <p>Setelah menyelesaikan pembelajaran ini, kamu diharapkan mampu:</p>
+            <ul>
+                <li>Memahami pengertian barisan dan deret aritmatika serta geometri.</li>
+                <li>Menentukan suku ke-n dari barisan aritmatika dan geometri.</li>
+                <li>Menghitung jumlah n suku pertama dari deret aritmatika dan geometri.</li>
+                <li>Menentukan banyak suku (n) jika jumlah deret diketahui.</li>
+                <li>Menggunakan konsep barisan dan deret untuk menyelesaikan masalah sehari-hari.</li>
+                <li>Menyelesaikan soal-soal asesmen dengan percaya diri.</li>
+            </ul>
+        </section>
+
+        <!-- Materi -->
+        <section id="materi" class="section">
+            <h2>Materi Pembelajaran</h2>
+
+            <h3>1. Pengertian Barisan Bilangan Aritmatika</h3>
+            <p>Barisan aritmatika adalah barisan bilangan yang memiliki <strong>selisih tetap</strong> antara dua suku berurutan. Selisih ini disebut <strong>beda (b)</strong>.</p>
+            <div class="formula">
+                U_n = a + (n - 1)b
+            </div>
+            <p>Contoh: 5, 8, 11, 14, ... → a = 5, b = 3</p>
+
+            <h3>2. Pengertian Barisan Bilangan Geometri</h3>
+            <p>Barisan geometri adalah barisan bilangan yang memiliki <strong>rasio tetap</strong> antara dua suku berurutan. Rasio dilambangkan dengan <strong>r</strong>.</p>
+            <div class="formula">
+                U_n = a \times r^{n-1}
+            </div>
+            <p>Contoh: 3, 6, 12, 24, ... → a = 3, r = 2</p>
+
+            <h3>3. Pengertian Deret Bilangan Aritmatika</h3>
+            <p>Deret aritmatika adalah jumlah dari suku-suku dalam barisan aritmatika.</p>
+            <div class="formula">
+                S_n = \frac{n}{2} \left(2a + (n-1)b\right) \quad \text{atau} \quad S_n = \frac{n}{2} (a + U_n)
+            </div>
+
+            <h3>4. Pengertian Deret Bilangan Geometri</h3>
+            <p>Deret geometri adalah jumlah dari suku-suku dalam barisan geometri.</p>
+            <div class="formula">
+                S_n = a \frac{r^n - 1}{r - 1} \quad (r > 1) \quad \text{atau} \quad S_n = a \frac{1 - r^n}{1 - r} \quad (r < 1)
+            </div>
+
+            <h3>5. Menentukan Suku ke-n dari Deret Aritmatika</h3>
+            <p>Gunakan rumus umum suku ke-n.</p>
+            <div class="example">
+                <strong>Contoh:</strong> Tentukan suku ke-10 dari barisan: 4, 9, 14, 19, ...
+            </div>
+            <div class="step">a = 4, b = 5, n = 10</div>
+            <div class="step">U₁₀ = 4 + (10-1)×5 = 4 + 45 = 49</div>
+            <p><strong>Jadi, U₁₀ = 49.</strong></p>
+
+            <h3>6. Menentukan Jumlah n Suku dari Deret Aritmatika</h3>
+            <div class="example">
+                <strong>Contoh:</strong> Hitung jumlah 8 suku pertama dari: 3, 7, 11, 15, ...
+            </div>
+            <div class="step">a = 3, b = 4, n = 8</div>
+            <div class="step">S₈ = 8/2 × (2×3 + (8-1)×4) = 4 × (6 + 28) = 4 × 34 = 136</div>
+            <p><strong>Jadi, S₈ = 136.</strong></p>
+
+            <h3>7. Menentukan Banyak Suku (n) Jika Jumlah Diketahui (Aritmatika)</h3>
+            <p>Gunakan rumus Sₙ dan selesaikan sebagai persamaan kuadrat.</p>
+            <div class="example">
+                <strong>Contoh:</strong> Sₙ = 210, a = 3, b = 4. Tentukan n!
+            </div>
+            <div class="step">Sₙ = n/2 [2×3 + (n-1)×4] = n/2 (6 + 4n - 4) = n/2 (4n + 2) = n(2n + 1)</div>
+            <div class="step">n(2n + 1) = 210 → 2n² + n - 210 = 0</div>
+            <div class="step">(2n + 21)(n - 10) = 0 → n = 10</div>
+            <p><strong>Jadi, banyak suku = 10.</strong></p>
+
+            <h3>8. Penerapan Aritmatika dalam Kehidupan</h3>
+            <ul>
+                <li>Menabung rutin tiap bulan.</li>
+                <li>Pertumbuhan usia: 1, 2, 3, 4, ...</li>
+                <li>Penataan kursi di bioskop: setiap baris bertambah 2 kursi.</li>
+            </ul>
+
+            <h3>9. Menentukan Suku ke-n dari Deret Geometri</h3>
+            <div class="example">
+                <strong>Contoh:</strong> Tentukan suku ke-6 dari: 2, 6, 18, 54, ...
+            </div>
+            <div class="step">a = 2, r = 3, n = 6</div>
+            <div class="step">U₆ = 2 × 3⁵ = 2 × 243 = 486</div>
+            <p><strong>Jadi, U₆ = 486.</strong></p>
+
+            <h3>10. Menentukan Jumlah n Suku dari Deret Geometri</h3>
+            <div class="example">
+                <strong>Contoh:</strong> Hitung jumlah 5 suku dari: 4, 12, 36, ...
+            </div>
+            <div class="step">a = 4, r = 3 (>1), n = 5</div>
+            <div class="step">S₅ = 4 × (3⁵ - 1)/(3 - 1) = 4 × (243 - 1)/2 = 4 × 121 = 484</div>
+            <p><strong>Jadi, S₅ = 484.</strong></p>
+
+            <h3>11. Menentukan Banyak Suku (n) Jika Jumlah Diketahui (Geometri)</h3>
+            <p>Gunakan eksponen dan logaritma atau coba-coba nilai n.</p>
+            <div class="example">
+                <strong>Contoh:</strong> a = 5, r = 2, Sₙ = 635. Tentukan n!
+            </div>
+            <div class="step">Sₙ = 5 × (2ⁿ - 1)/(2 - 1) = 5(2ⁿ - 1)</div>
+            <div class="step">5(2ⁿ - 1) = 635 → 2ⁿ - 1 = 127 → 2ⁿ = 128 = 2⁷ → n = 7</div>
+            <p><strong>Jadi, n = 7.</strong></p>
+
+            <h3>12. Penerapan Geometri dalam Kehidupan</h3>
+            <ul>
+                <li>Pertumbuhan bakteri: membelah setiap 30 menit.</li>
+                <li>Bunga majemuk di bank.</li>
+                <li>Penyebaran informasi viral: 1 orang → 3 orang → 9 orang, dst.</li>
+            </ul>
+        </section>
+
+        <!-- Tugas Kelompok -->
+        <section id="tugas-kelompok" class="section">
+            <h2>Tugas Kelompok</h2>
+            <p>Kerjakan bersama kelompok (3-4 orang) selama 25 menit.</p>
+            <div class="task">
+                <h4>1. Buat Soal Cerita</h4>
+                <p>Buat satu soal cerita tentang barisan aritmatika dan satu tentang geometri. Sertakan penyelesaian lengkap.</p>
+            </div>
+            <div class="task">
+                <h4>2. Presentasi Mini</h4>
+                <p>Sajikan hasil tugas di depan kelas selama 3 menit. Gunakan media (poster, slide, atau gambar).</p>
+            </div>
+            <button class="btn" onclick="alert('Tugas kelompok dimulai!')">Mulai Tugas</button>
+        </section>
+
+        <!-- Tugas Mandiri -->
+        <section id="tugas-mandiri" class="section">
+            <h2>Tugas Mandiri</h2>
+            <p>Kerjakan sendiri dan kumpulkan besok.</p>
+            <ol>
+                <li>Tentukan suku ke-12 dari barisan: 7, 10, 13, 16, ...</li>
+                <li>Hitung jumlah 10 suku pertama dari: 5, 10, 20, 40, ...</li>
+                <li>Diketahui Sₙ = 190, a = 5, b = 3. Tentukan n.</li>
+                <li>Sebuah bakteri membelah setiap 20 menit. Jika awalnya 5, berapa jumlahnya setelah 2 jam?</li>
+            </ol>
+            <button class="btn" onclick="alert('Tugas mandiri berhasil dikumpulkan!')">Kumpulkan</button>
+        </section>
+
+        <!-- Asesmen Formatif -->
+        <section id="formatif" class="section">
+            <h2>Asesmen Formatif</h2>
+            <p>Cek pemahamanmu sekarang!</p>
+            <div class="assessment">
+                <p><strong>1. Hitung jumlah 6 suku pertama dari: 2, 5, 8, ...</strong></p>
+                <input type="number" placeholder="Jawaban..." style="width:120px;padding:6px;">
+            </div>
+            <div class="assessment">
+                <p><strong>2. Suku ke-5 dari: 3, 6, 12, ... adalah?</strong></p>
+                <input type="number" placeholder="Jawaban..." style="width:120px;padding:6px;">
+            </div>
+            <div class="assessment">
+                <p><strong>3. Apakah rumus Sₙ = n/2(a + Uₙ) untuk deret aritmatika?</strong></p>
+                <label><input type="radio" name="q3"> Ya</label> &nbsp;
+                <label><input type="radio" name="q3"> Tidak</label>
+            </div>
+            <button class="btn">Periksa</button>
+        </section>
+
+        <!-- Asesmen Harian -->
+        <section id="harian" class="section">
+            <h2>Asesmen Harian</h2>
+            <p>Waktu: 30 menit. Kerjakan dengan jujur.</p>
+            <ol>
+                <li>Hitung n jika Sₙ = 253, a = 5, b = 4.</li>
+                <li>Hitung jumlah 7 suku dari: 4, 12, 36, ...</li>
+                <li>Sebuah bola dijatuhkan dari 15 m. Setiap pantulan = ½ tinggi sebelumnya. Hitung total lintasan hingga berhenti.</li>
+            </ol>
+            <button class="btn" onclick="alert('Asesmen harian selesai!')">Kumpulkan</button>
+        </section>
+
+        <!-- Asesmen Satu BAB -->
+        <section id="bab" class="section">
+            <h2>Asesmen Satu BAB: Barisan & Deret</h2>
+            <p>Ujian akhir bab. Skor maksimal: 100.</p>
+            <div class="assessment">
+                <p><strong>1. (20 poin)</strong> Jelaskan cara mencari n jika Sₙ diketahui pada deret geometri.</p>
+                <textarea rows="3" style="width:100%;padding:8px;"></textarea>
+            </div>
+            <div class="assessment">
+                <p><strong>2. (20 poin)</strong> Hitung suku ke-8 dari barisan: 6, 18, 54, ...</p>
+            </div>
+            <div class="assessment">
+                <p><strong>3. (20 poin)</strong> Sₙ = 341, a = 1, r = 4. Tentukan n.</p>
+            </div>
+            <div class="assessment">
+                <p><strong>4. (20 poin)</strong> Buat soal cerita tentang tabungan rutin (aritmatika) dan selesaikan.</p>
+            </div>
+            <div class="assessment">
+                <p><strong>5. (20 poin)</strong> Mengapa konsep deret penting dalam kehidupan?</p>
+            </div>
+            <button class="btn" onclick="alert('Semua jawaban terkirim. Sukses!')">Submit</button>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2025 Portal Pembelajaran Matematika SMP | Barisan dan Deret Bilangan
+    </footer>
+
+    <script>
+        const menuItems = document.querySelectorAll('#menu a');
+        const sections = document.querySelectorAll('.section');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const target = this.getAttribute('data-section');
+                sections.forEach(sec => sec.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
